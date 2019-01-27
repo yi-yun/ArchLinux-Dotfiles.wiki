@@ -1,4 +1,3 @@
-<!-- TOC -->autoauto- [安装手记](#安装手记)auto    - [更新系统时间](#更新系统时间)auto    - [修改镜像文件](#修改镜像文件)auto    - [磁盘分区](#磁盘分区)auto    - [挂载分区](#挂载分区)auto    - [安装系统](#安装系统)auto    - [设置时间](#设置时间)auto    - [修改编码](#修改编码)auto    - [主机名称](#主机名称)auto    - [必要软件](#必要软件)auto    - [安装引导](#安装引导)autoauto<!-- /TOC -->
 
 # 安装手记
 
@@ -63,3 +62,6 @@ systemctl enable NetworkManager
 grub-install --target=i386-pc /dev/sdx （将sdx换成你安装的硬盘）
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+
+PS:如果报 `warning failed to connect to lvmetad，falling back to device scanning` 错误。简单的方法是编辑 `/etc
+到 `use_lvmetad = 1` 将1修改为0，保存，重新配置 grub。
